@@ -11,14 +11,12 @@ impl Config {
 
     pub fn gen_arrival_time() -> f64 {
         let mut rng = rng();
-
         let mean = 2.0;
         let distribution = Exp::new(1.0 / mean).unwrap();
-
         distribution.sample(&mut rng)
     }
 
     pub fn get_dt() -> f64 {
-        1.0
+        0.2
     }
 }

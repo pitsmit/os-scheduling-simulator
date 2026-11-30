@@ -43,21 +43,13 @@ const WHITE: Color = Color {
     postfix: "\x1b[0m",
 };
 
-pub struct ColorStorage {
-    colors: Vec<Color<'static>>,
-}
+const COLORS_SIZE: usize = 8;
+pub const COLORS: [Color<'static>; COLORS_SIZE] =
+    [BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE];
 
-impl ColorStorage {
-    pub fn new() -> Self {
-        Self {
-            colors: vec![BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE],
-        }
-    }
+use rand::RngExt;
 
-    pub fn get_color(&self, id: usize) -> &Color<'static> {
-        if let Some(color) = self.colors.get(id) {
-            return color;
-        }
-        self.colors.get(0).unwrap()
-    }
+pub fn generate_index() -> usize {
+    let mut rng = rand::rng();
+    rng.random_range(0..COLORS_SIZE)
 }

@@ -14,7 +14,7 @@ fn main() {
     loop {
         kernel.work();
         kernel.sync_time();
-        print!("\r\x1B[K{}", kernel);
         std::io::stdout().flush().unwrap();
+        print!("\r\x1B[K{}", kernel);
     }
 }

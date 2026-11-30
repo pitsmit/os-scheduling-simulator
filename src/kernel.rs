@@ -3,50 +3,71 @@ use std::collections::VecDeque;
 use std::fmt;
 use std::thread;
 use std::time::Duration;
+use terminal_size::{Width, terminal_size};
 
-use crate::color::ColorStorage;
 use crate::config::Config;
 use crate::task::Task;
 
-pub struct Kernel {
+pub struct Kernel<'a> {
     dt: f64,
     time_to_add: f64,
-    tasks: VecDeque<Task>,
-    color_storage: ColorStorage,
+    tasks: VecDeque<Task<'a>>,
 }
 
-impl fmt::Display for Kernel {
+impl<'a> fmt::Display for Kernel<'a> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.tasks.is_empty() {
+            write!(f, "No tasks!")?;
+            return Ok(());
+        }
+        let sum_serve_time = self.summarised_serve_time();
+        let t_size = Self::get_terminal_width();
         for (i, task) in self.tasks.iter().enumerate() {
-            let color = self.color_storage.get_color(i);
-
-            write!(
+            let prc = task.rest_of_serving_time / sum_serve_time;
+            let cnt_zvezd = prc * (t_size as f64);
+            let zovvv: usize = cnt_zvezd as usize;
+            /*write!(
                 f,
                 "{}[queue: {:.2}, serving: {:.2}]{}",
-                color.prefix, task.queue_time, task.rest_of_serving_time, color.postfix,
+                task.color.prefix, task.queue_time, task.rest_of_serving_time, task.color.postfix,
+            )?;*/
+            write!(
+                f,
+                "{}{}{}",
+                task.color.prefix,
+                "*".repeat(zovvv),
+                task.color.postfix
             )?;
-
-            if i + 1 < self.tasks.len() {
-                write!(f, " -> ")?;
-            }
         }
 
         Ok(())
     }
 }
 
-impl Kernel {
+impl<'a> Kernel<'a> {
     pub fn new(dt: f64) -> Self {
         Self {
             dt,
             time_to_add: Config::gen_arrival_time(),
             tasks: VecDeque::new(),
-            color_storage: ColorStorage::new(),
         }
     }
 
     fn add(&mut self) {
         self.tasks.push_back(Task::new());
+    }
+
+    fn summarised_serve_time(&self) -> f64 {
+        self.tasks
+            .iter()
+            .map(|task| task.rest_of_serving_time)
+            .sum()
+    }
+
+    fn get_terminal_width() -> usize {
+        terminal_size()
+            .map(|(Width(w), _)| w as usize)
+            .unwrap_or(80)
     }
 
     fn imitate_time(&self) {
