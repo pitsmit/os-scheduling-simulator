@@ -1,7 +1,6 @@
 pub mod color;
 pub mod config;
 pub mod fcfs;
-pub mod kernel;
 pub mod task;
 pub mod tasks_container;
 pub mod terminal_render;
