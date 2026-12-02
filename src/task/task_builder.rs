@@ -1,12 +1,12 @@
+use super::*;
 use crate::config::Config;
-use crate::task::Task;
 
-struct IdGenerator {
+pub struct TaskBuilder {
     next_id: usize,
 }
 
-impl IdGenerator {
-    fn new() -> Self {
+impl TaskBuilder {
+    pub fn init() -> Self {
         Self { next_id: 0 }
     }
 
@@ -15,24 +15,12 @@ impl IdGenerator {
         self.next_id += 1;
         id
     }
-}
-
-pub struct TaskBuilder {
-    id_generator: IdGenerator,
-}
-
-impl TaskBuilder {
-    pub fn init() -> Self {
-        Self {
-            id_generator: IdGenerator::new(),
-        }
-    }
 
     pub fn new(&mut self) -> Task {
         Task {
             queue_time: 0.0,
             rest_of_serving_time: Config::gen_request_time(),
-            id: self.id_generator.next(),
+            id: self.next(),
         }
     }
 }

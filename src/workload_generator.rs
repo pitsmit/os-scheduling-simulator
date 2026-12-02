@@ -1,22 +1,20 @@
-use crate::{config::Config, task::Task, task_builder::TaskBuilder};
+use crate::{config::Config, task::Task, task::task_builder::TaskBuilder, types::Time};
 
 pub struct WorkLoadGenerator {
-    dt: f64,
-    time_to_add: f64,
+    time_to_add: Time,
     task_builder: TaskBuilder,
 }
 
 impl WorkLoadGenerator {
-    pub fn new(dt: f64) -> Self {
+    pub fn new() -> Self {
         Self {
-            dt,
             time_to_add: Config::gen_arrival_time(),
             task_builder: TaskBuilder::init(),
         }
     }
 
-    pub fn its_time_to_generate(&mut self) -> Option<Task> {
-        self.time_to_add -= self.dt;
+    pub fn its_time_to_generate(&mut self, dt: Time) -> Option<Task> {
+        self.time_to_add -= dt;
 
         if self.time_to_add <= 0.0 {
             self.time_to_add = Config::gen_arrival_time();

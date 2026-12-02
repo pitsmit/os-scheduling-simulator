@@ -4,20 +4,21 @@ use std::thread;
 use std::time::Duration;
 
 use crate::task::Task;
+use crate::types::Time;
 use crate::workload_generator::WorkLoadGenerator;
 
 pub struct Kernel {
-    dt: f64,
+    dt: Time,
     pub tasks: VecDeque<Task>,
     generator: WorkLoadGenerator,
 }
 
 impl Kernel {
-    pub fn new(dt: f64) -> Self {
+    pub fn new(dt: Time) -> Self {
         Self {
             dt,
             tasks: VecDeque::new(),
-            generator: WorkLoadGenerator::new(dt),
+            generator: WorkLoadGenerator::new(),
         }
     }
 
@@ -27,7 +28,7 @@ impl Kernel {
 
     pub fn sync_time(&mut self) {
         self.update_waiting_times();
-        if let Some(task) = self.generator.its_time_to_generate() {
+        if let Some(task) = self.generator.its_time_to_generate(self.dt) {
             self.tasks.push_back(task);
         }
         self.imitate_time();

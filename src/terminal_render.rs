@@ -8,10 +8,7 @@ use crate::task::Task;
 mod outputstate {
     use std::collections::VecDeque;
 
-    use crate::{
-        color::{Color, ColorBuilder},
-        task::Task,
-    };
+    use crate::{color::Color, color::color_builder::ColorBuilder, task::Task};
 
     #[derive(Copy, Clone)]
     pub struct OutputTask {
@@ -23,7 +20,7 @@ mod outputstate {
         pub fn new(task: Task) -> Self {
             Self {
                 task: task,
-                color: ColorBuilder::new(),
+                color: ColorBuilder::random(),
             }
         }
     }
@@ -54,6 +51,7 @@ mod outputstate {
 }
 
 use crate::terminal_render::outputstate::{OutputKernelState, OutputTask};
+use crate::types::Time;
 pub struct TerminalRender {
     previos_output_state: OutputKernelState,
 }
@@ -101,7 +99,7 @@ impl TerminalRender {
         std::io::stdout().flush().unwrap();
     }
 
-    fn summarised_serve_time(tasks: &VecDeque<Task>) -> f64 {
+    fn summarised_serve_time(tasks: &VecDeque<Task>) -> Time {
         tasks.iter().map(|task| task.rest_of_serving_time).sum()
     }
 

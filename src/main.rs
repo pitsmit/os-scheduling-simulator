@@ -2,8 +2,8 @@ pub mod color;
 pub mod config;
 pub mod kernel;
 pub mod task;
-pub mod task_builder;
 pub mod terminal_render;
+pub mod types;
 pub mod workload_generator;
 
 use crate::config::Config;
