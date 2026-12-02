@@ -1,6 +1,6 @@
-pub struct Color<'a> {
-    pub prefix: &'a str,
-    pub postfix: &'a str,
+pub struct Color {
+    pub prefix: &'static str,
+    pub postfix: &'static str,
 }
 
 const BLACK: Color = Color {
@@ -43,13 +43,21 @@ const WHITE: Color = Color {
     postfix: "\x1b[0m",
 };
 
-const COLORS_SIZE: usize = 8;
-pub const COLORS: [Color<'static>; COLORS_SIZE] =
-    [BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE];
-
 use rand::RngExt;
 
-pub fn generate_index() -> usize {
-    let mut rng = rand::rng();
-    rng.random_range(0..COLORS_SIZE)
+pub struct ColorBuilder {}
+
+impl ColorBuilder {
+    const COLORS_SIZE: usize = 8;
+    const COLORS: [Color; Self::COLORS_SIZE] =
+        [BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE];
+
+    pub fn new() -> &'static Color {
+        &Self::COLORS[Self::generate_index()]
+    }
+
+    fn generate_index() -> usize {
+        let mut rng = rand::rng();
+        rng.random_range(0..Self::COLORS_SIZE)
+    }
 }
