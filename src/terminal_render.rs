@@ -2,85 +2,53 @@ use std::collections::VecDeque;
 use std::io::Write;
 use terminal_size::{Width, terminal_size};
 
-use crate::task::Task;
+use crate::{
+    color::Color, color::color_builder::ColorBuilder, task::Task, tasks_container::TaskContainer,
+};
 
-mod outputstate {
-    use std::collections::VecDeque;
+#[derive(Copy, Clone)]
+pub struct TerminalTask {
+    pub task: Task,
+    pub color: &'static Color,
+}
 
-    use crate::{color::Color, color::color_builder::ColorBuilder, task::Task};
-
-    #[derive(Copy, Clone)]
-    pub struct OutputTask {
-        task: Task,
-        pub color: &'static Color,
-    }
-
-    impl OutputTask {
-        pub fn new(task: Task) -> Self {
-            Self {
-                task: task,
-                color: ColorBuilder::random(),
-            }
-        }
-    }
-
-    pub struct OutputKernelState {
-        pub tasks: VecDeque<OutputTask>,
-    }
-
-    impl OutputKernelState {
-        pub fn new() -> Self {
-            Self {
-                tasks: VecDeque::new(),
-            }
-        }
-
-        pub fn output_task_from(&self, task: Task) -> OutputTask {
-            for (_, item) in self.tasks.iter().enumerate() {
-                if item.task.id == task.id {
-                    return OutputTask {
-                        task,
-                        color: item.color,
-                    };
-                }
-            }
-            return OutputTask::new(task);
+impl TerminalTask {
+    pub fn new(task: Task) -> Self {
+        Self {
+            task: task,
+            color: ColorBuilder::random(),
         }
     }
 }
 
-use crate::tasks_container::TaskContainer;
-use crate::terminal_render::outputstate::{OutputKernelState, OutputTask};
-use crate::types::Time;
 pub struct TerminalRender {
-    previos_output_state: OutputKernelState,
+    previos_tasks: VecDeque<TerminalTask>,
 }
 
 impl TerminalRender {
     pub fn new() -> Self {
         Self {
-            previos_output_state: OutputKernelState::new(),
+            previos_tasks: VecDeque::new(),
         }
     }
 
     pub fn render(&mut self, storage: &TaskContainer) {
-        let local_tasks = &storage.tasks;
-        if local_tasks.is_empty() {
+        if storage.tasks.is_empty() {
             print!("\r\x1b[2KNo tasks!");
             std::io::stdout().flush().unwrap();
             return;
         }
-        let sum_serve_time = Self::summarised_serve_time(local_tasks);
+        let sum_serve_time = storage.summarised_serve_time();
         let t_size = Self::get_terminal_width();
         let mut new_output_tasks = VecDeque::new();
-        let mut stars_count = Vec::with_capacity(local_tasks.len());
-        for task in local_tasks.iter() {
+        let mut stars_count = Vec::with_capacity(storage.tasks.len());
+        for task in storage.tasks.iter() {
             let prc = task.rest_of_serving_time / sum_serve_time;
             let cnt = (prc * t_size as f64) as usize;
-            let out_task = if self.previos_output_state.tasks.is_empty() {
-                OutputTask::new(*task)
+            let out_task = if self.previos_tasks.is_empty() {
+                TerminalTask::new(*task)
             } else {
-                self.previos_output_state.output_task_from(*task)
+                self.terminal_task_from(*task)
             };
             new_output_tasks.push_back(out_task);
             stars_count.push(cnt);
@@ -94,13 +62,21 @@ impl TerminalRender {
             output.push_str(&"*".repeat(*count));
             output.push_str(task.color.postfix);
         }
-        self.previos_output_state.tasks = new_output_tasks;
+        self.previos_tasks = new_output_tasks;
         print!("\r\x1b[2K{output}");
         std::io::stdout().flush().unwrap();
     }
 
-    fn summarised_serve_time(tasks: &VecDeque<Task>) -> Time {
-        tasks.iter().map(|task| task.rest_of_serving_time).sum()
+    pub fn terminal_task_from(&self, task: Task) -> TerminalTask {
+        for (_, item) in self.previos_tasks.iter().enumerate() {
+            if item.task.id == task.id {
+                return TerminalTask {
+                    task,
+                    color: item.color,
+                };
+            }
+        }
+        return TerminalTask::new(task);
     }
 
     fn get_terminal_width() -> usize {

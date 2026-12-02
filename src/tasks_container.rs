@@ -18,4 +18,11 @@ impl TaskContainer {
             task.queue_time += dt;
         }
     }
+
+    pub fn summarised_serve_time(&self) -> Time {
+        self.tasks
+            .iter()
+            .map(|task| task.rest_of_serving_time)
+            .sum()
+    }
 }
