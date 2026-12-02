@@ -2,7 +2,6 @@ use std::collections::VecDeque;
 use std::io::Write;
 use terminal_size::{Width, terminal_size};
 
-use crate::kernel::Kernel;
 use crate::task::Task;
 
 mod outputstate {
@@ -50,6 +49,7 @@ mod outputstate {
     }
 }
 
+use crate::tasks_container::TaskContainer;
 use crate::terminal_render::outputstate::{OutputKernelState, OutputTask};
 use crate::types::Time;
 pub struct TerminalRender {
@@ -63,8 +63,8 @@ impl TerminalRender {
         }
     }
 
-    pub fn render(&mut self, kernel: &Kernel) {
-        let local_tasks = &kernel.tasks;
+    pub fn render(&mut self, storage: &TaskContainer) {
+        let local_tasks = &storage.tasks;
         if local_tasks.is_empty() {
             print!("\r\x1b[2KNo tasks!");
             std::io::stdout().flush().unwrap();

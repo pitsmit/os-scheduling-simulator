@@ -1,4 +1,6 @@
-use crate::{config::Config, task::Task, task::task_builder::TaskBuilder, types::Time};
+use crate::{
+    config::Config, task::task_builder::TaskBuilder, tasks_container::TaskContainer, types::Time,
+};
 
 pub struct WorkLoadGenerator {
     time_to_add: Time,
@@ -13,13 +15,12 @@ impl WorkLoadGenerator {
         }
     }
 
-    pub fn its_time_to_generate(&mut self, dt: Time) -> Option<Task> {
+    pub fn add_task_if_due(&mut self, storage: &mut TaskContainer, dt: Time) {
         self.time_to_add -= dt;
 
         if self.time_to_add <= 0.0 {
             self.time_to_add = Config::gen_arrival_time();
-            return Some(self.task_builder.new());
+            storage.tasks.push_back(self.task_builder.new());
         }
-        None
     }
 }
