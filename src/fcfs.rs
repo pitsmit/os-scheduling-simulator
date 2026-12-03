@@ -2,6 +2,7 @@ use std::cmp::Ordering;
 use std::thread;
 use std::time::Duration;
 
+use crate::task::Task;
 use crate::tasks_container::TaskContainer;
 use crate::terminal_render::TerminalRender;
 use crate::types::Time;
@@ -9,7 +10,7 @@ use crate::workload_generator::WorkLoadGenerator;
 
 pub struct FCFS {
     dt: Time,
-    storage: TaskContainer,
+    storage: TaskContainer<Task>,
     generator: WorkLoadGenerator,
     renderer: TerminalRender,
 }

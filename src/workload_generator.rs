@@ -1,5 +1,8 @@
 use crate::{
-    config::Config, task::task_builder::TaskBuilder, tasks_container::TaskContainer, types::Time,
+    config::Config,
+    task::{Task, task_builder::TaskBuilder},
+    tasks_container::TaskContainer,
+    types::Time,
 };
 
 pub struct WorkLoadGenerator {
@@ -15,7 +18,7 @@ impl WorkLoadGenerator {
         }
     }
 
-    pub fn add_task_if_due(&mut self, storage: &mut TaskContainer, dt: Time) {
+    pub fn add_task_if_due(&mut self, storage: &mut TaskContainer<Task>, dt: Time) {
         self.time_to_add -= dt;
 
         if self.time_to_add <= 0.0 {

@@ -1,12 +1,12 @@
 use std::collections::VecDeque;
 
-use crate::{task::Task, types::Time};
+use crate::{task::TaskLike, types::Time};
 
-pub struct TaskContainer {
-    pub tasks: VecDeque<Task>,
+pub struct TaskContainer<T> {
+    pub tasks: VecDeque<T>,
 }
 
-impl TaskContainer {
+impl<T: TaskLike> TaskContainer<T> {
     pub fn new() -> Self {
         Self {
             tasks: VecDeque::new(),
@@ -14,15 +14,15 @@ impl TaskContainer {
     }
 
     pub fn update_queue_times(&mut self, dt: Time) {
-        for task in self.tasks.iter_mut().skip(1) {
-            task.queue_time += dt;
+        for item in self.tasks.iter_mut().skip(1) {
+            item.task_mut().queue_time += dt;
         }
     }
 
     pub fn summarised_serve_time(&self) -> Time {
         self.tasks
             .iter()
-            .map(|task| task.rest_of_serving_time)
+            .map(|item| item.task().rest_of_serving_time)
             .sum()
     }
 }
