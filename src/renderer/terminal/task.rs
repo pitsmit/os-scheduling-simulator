@@ -10,7 +10,7 @@ pub struct TerminalTask {
 impl TerminalTask {
     pub fn new(task: Task) -> Self {
         Self {
-            task: task,
+            task,
             color: ColorBuilder::random(),
         }
     }

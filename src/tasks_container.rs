@@ -1,7 +1,7 @@
 use std::collections::VecDeque;
 
 use crate::{task::task_like::TaskLike, types::Time};
-
+#[derive(Default)]
 pub struct TaskContainer<T> {
     pub tasks: VecDeque<T>,
 }

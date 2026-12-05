@@ -10,13 +10,15 @@ pub struct TerminalRender {
     previos: TaskContainer<TerminalTask>,
 }
 
-impl TerminalRender {
-    pub fn new() -> Self {
+impl Default for TerminalRender {
+    fn default() -> Self {
         Self {
             previos: TaskContainer::new(),
         }
     }
+}
 
+impl TerminalRender {
     pub fn render(&mut self, storage: &TaskContainer<Task>) {
         if storage.tasks.is_empty() {
             Self::print_with_clean("No tasks!");

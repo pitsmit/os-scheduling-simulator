@@ -10,20 +10,22 @@ pub struct WorkLoadGenerator {
     task_builder: TaskBuilder,
 }
 
-impl WorkLoadGenerator {
-    pub fn new() -> Self {
+impl Default for WorkLoadGenerator {
+    fn default() -> Self {
         Self {
             time_to_add: Config::gen_arrival_time(),
             task_builder: TaskBuilder::init(),
         }
     }
+}
 
+impl WorkLoadGenerator {
     pub fn add_task_if_due(&mut self, storage: &mut TaskContainer<Task>, dt: Time) {
         self.time_to_add -= dt;
 
         if self.time_to_add <= 0.0 {
             self.time_to_add = Config::gen_arrival_time();
-            storage.tasks.push_back(self.task_builder.new());
+            storage.tasks.push_back(self.task_builder.new_task());
         }
     }
 }

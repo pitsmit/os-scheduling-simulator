@@ -16,7 +16,7 @@ impl TaskBuilder {
         id
     }
 
-    pub fn new(&mut self) -> Task {
+    pub fn new_task(&mut self) -> Task {
         Task {
             queue_time: 0.0,
             rest_of_serving_time: Config::gen_request_time(),

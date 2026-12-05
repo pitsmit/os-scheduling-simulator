@@ -19,8 +19,8 @@ impl FCFS {
         Self {
             core: SchedulerCore::new(dt),
             storage: TaskContainer::new(),
-            generator: WorkLoadGenerator::new(),
-            renderer: TerminalRender::new(),
+            generator: WorkLoadGenerator::default(),
+            renderer: TerminalRender::default(),
         }
     }
 
