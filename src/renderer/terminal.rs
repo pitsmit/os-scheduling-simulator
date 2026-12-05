@@ -1,37 +1,11 @@
 use std::io::Write;
 use terminal_size::{Width, terminal_size};
 
-use crate::{
-    color::{Color, color_builder::ColorBuilder},
-    task::{Task, TaskLike},
-    tasks_container::TaskContainer,
-};
+pub mod color;
+pub mod task;
 
-#[derive(Copy, Clone)]
-pub struct TerminalTask {
-    pub task: Task,
-    pub color: &'static Color,
-}
-
-impl TerminalTask {
-    pub fn new(task: Task) -> Self {
-        Self {
-            task: task,
-            color: ColorBuilder::random(),
-        }
-    }
-}
-
-impl TaskLike for TerminalTask {
-    fn task(&self) -> &Task {
-        &self.task
-    }
-
-    fn task_mut(&mut self) -> &mut Task {
-        &mut self.task
-    }
-}
-
+use self::task::TerminalTask;
+use crate::{task::Task, tasks_container::TaskContainer};
 pub struct TerminalRender {
     previos: TaskContainer<TerminalTask>,
 }

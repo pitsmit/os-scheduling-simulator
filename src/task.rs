@@ -1,11 +1,8 @@
 pub mod task_builder;
+pub mod task_like;
 
+use self::task_like::TaskLike;
 use crate::types::Time;
-
-pub trait TaskLike {
-    fn task(&self) -> &Task;
-    fn task_mut(&mut self) -> &mut Task;
-}
 
 #[derive(Copy, Clone)]
 pub struct Task {
