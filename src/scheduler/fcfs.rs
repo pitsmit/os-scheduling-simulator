@@ -1,38 +1,26 @@
 use std::cmp::Ordering;
 
-use crate::renderer::terminal::TerminalRender;
 use crate::scheduler::SchedulerCore;
 use crate::task::Task;
 use crate::tasks_container::TaskContainer;
-use crate::types::Time;
-use crate::workload_generator::WorkLoadGenerator;
 
-pub struct FCFS {
-    core: SchedulerCore,
-    storage: TaskContainer<Task>,
-    generator: WorkLoadGenerator,
-    renderer: TerminalRender,
+pub struct FCFS<'a> {
+    core: &'a SchedulerCore,
+    pub storage: TaskContainer<Task>,
 }
 
-impl FCFS {
-    pub fn new(dt: Time) -> Self {
+impl<'a> FCFS<'a> {
+    pub fn new(core: &'a SchedulerCore) -> Self {
         Self {
-            core: SchedulerCore::new(dt),
+            core,
             storage: TaskContainer::new(),
-            generator: WorkLoadGenerator::default(),
-            renderer: TerminalRender::default(),
         }
     }
 
-    pub fn run(&mut self) {
-        loop {
-            self.process();
-            self.storage.update_queue_times(self.core.dt);
-            self.generator
-                .add_task_if_due(&mut self.storage, self.core.dt);
-            self.core.imitate_time();
-            self.renderer.render(&self.storage);
-        }
+    pub fn step(&mut self) {
+        self.process();
+        self.storage.update_queue_times(self.core.dt);
+        self.core.imitate_time();
     }
 
     pub fn process(&mut self) {
