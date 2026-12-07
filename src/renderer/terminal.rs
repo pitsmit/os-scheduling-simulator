@@ -26,7 +26,7 @@ impl TerminalRender {
             let prc = task.rest_of_serving_time / sum_serve_time;
             let cnt = (prc * t_size as f64) as usize;
             let out_task = if self.previos.tasks.is_empty() {
-                TerminalTask::new(*task)
+                TerminalTask::from(*task)
             } else {
                 self.terminal_task_from(*task)
             };
@@ -60,7 +60,7 @@ impl TerminalRender {
                 };
             }
         }
-        TerminalTask::new(task)
+        TerminalTask::from(task)
     }
 
     fn get_terminal_width() -> usize {

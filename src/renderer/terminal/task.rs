@@ -21,8 +21,8 @@ impl Default for TerminalTask {
     }
 }
 
-impl TerminalTask {
-    pub fn new(task: Task) -> Self {
+impl From<Task> for TerminalTask {
+    fn from(task: Task) -> Self {
         Self {
             task,
             color: ColorBuilder::random(),
