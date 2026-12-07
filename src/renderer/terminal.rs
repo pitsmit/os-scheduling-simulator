@@ -6,16 +6,10 @@ pub mod task;
 
 use self::task::TerminalTask;
 use crate::{task::Task, tasks_container::TaskContainer};
+
+#[derive(Default)]
 pub struct TerminalRender {
     previos: TaskContainer<TerminalTask>,
-}
-
-impl Default for TerminalRender {
-    fn default() -> Self {
-        Self {
-            previos: TaskContainer::new(),
-        }
-    }
 }
 
 impl TerminalRender {
@@ -26,7 +20,7 @@ impl TerminalRender {
         }
         let sum_serve_time = storage.summarised_serve_time();
         let t_size = Self::get_terminal_width();
-        let mut output_container = TaskContainer::new();
+        let mut output_container = TaskContainer::default();
         let mut stars_count = Vec::with_capacity(storage.tasks.len());
         for task in storage.tasks.iter() {
             let prc = task.rest_of_serving_time / sum_serve_time;

@@ -14,7 +14,7 @@ impl Default for WorkLoadGenerator {
     fn default() -> Self {
         Self {
             time_to_add: Config::gen_arrival_time(),
-            task_builder: TaskBuilder::init(),
+            task_builder: TaskBuilder::default(),
         }
     }
 }

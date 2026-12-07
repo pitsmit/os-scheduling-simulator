@@ -13,7 +13,7 @@ impl<'a> FCFS<'a> {
     pub fn new(core: &'a SchedulerCore) -> Self {
         Self {
             core,
-            storage: TaskContainer::new(),
+            storage: TaskContainer::default(),
         }
     }
 

@@ -1,19 +1,15 @@
 use super::*;
 use crate::config::Config;
 
+#[derive(Default)]
 pub struct TaskBuilder {
     next_id: usize,
 }
 
 impl TaskBuilder {
-    pub fn init() -> Self {
-        Self { next_id: 0 }
-    }
-
-    fn next(&mut self) -> usize {
-        let id = self.next_id;
+    pub fn next(&mut self) -> usize {
         self.next_id += 1;
-        id
+        self.next_id
     }
 
     pub fn new_task(&mut self) -> Task {

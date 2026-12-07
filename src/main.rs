@@ -1,17 +1,8 @@
-pub mod config;
-pub mod input;
-pub mod renderer;
-pub mod scheduler;
-pub mod task;
-pub mod tasks_container;
-pub mod types;
-pub mod workload_generator;
-
-use crate::input::Input;
-use crate::renderer::terminal::TerminalRender;
-use crate::scheduler::SchedulerCore;
-use crate::scheduler::fcfs::FCFS;
-use crate::workload_generator::WorkLoadGenerator;
+use os_scheduling_simulator::input::Input;
+use os_scheduling_simulator::renderer::terminal::TerminalRender;
+use os_scheduling_simulator::scheduler::SchedulerCore;
+use os_scheduling_simulator::scheduler::fcfs::FCFS;
+use os_scheduling_simulator::workload_generator::WorkLoadGenerator;
 
 fn main() {
     let mut renderer = TerminalRender::default();

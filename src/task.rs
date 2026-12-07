@@ -4,7 +4,7 @@ pub mod task_like;
 use self::task_like::TaskLike;
 use crate::types::Time;
 
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default)]
 pub struct Task {
     pub queue_time: Time,
     pub rest_of_serving_time: Time,

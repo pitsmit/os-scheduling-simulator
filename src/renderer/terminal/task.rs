@@ -7,6 +7,20 @@ pub struct TerminalTask {
     pub color: &'static Color,
 }
 
+static DEFAULT_COLOR: Color = Color {
+    prefix: "",
+    postfix: "",
+};
+
+impl Default for TerminalTask {
+    fn default() -> Self {
+        Self {
+            task: Task::default(),
+            color: &DEFAULT_COLOR,
+        }
+    }
+}
+
 impl TerminalTask {
     pub fn new(task: Task) -> Self {
         Self {
