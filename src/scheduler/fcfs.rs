@@ -26,19 +26,19 @@ impl<'a> FCFS<'a> {
     pub fn process(&mut self) {
         let mut dt = self.core.dt;
         while dt >= 0.0 {
-            let Some(current) = self.storage.tasks.get_mut(0) else {
+            let Some(current) = self.storage.front_mut() else {
                 return;
             };
             match current.rest_of_serving_time.total_cmp(&dt) {
                 Ordering::Less => {
                     let save = current.rest_of_serving_time;
                     current.serve(dt);
-                    self.storage.tasks.pop_front();
+                    self.storage.pop_front();
                     dt -= save;
                 }
                 Ordering::Equal => {
                     current.serve(dt);
-                    self.storage.tasks.pop_front();
+                    self.storage.pop_front();
                     break;
                 }
                 Ordering::Greater => {

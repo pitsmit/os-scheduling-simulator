@@ -1,10 +1,37 @@
-use std::collections::VecDeque;
+use std::{collections::VecDeque, fmt::Display};
 
 use crate::{task::task_like::TaskLike, types::Time};
 
 #[derive(Default)]
 pub struct TaskContainer<T> {
-    pub tasks: VecDeque<T>,
+    tasks: VecDeque<T>,
+}
+
+impl<'a, T> IntoIterator for &'a TaskContainer<T> {
+    type Item = &'a T;
+    type IntoIter = std::collections::vec_deque::Iter<'a, T>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.tasks.iter()
+    }
+}
+
+impl<T> FromIterator<T> for TaskContainer<T> {
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
+        Self {
+            tasks: iter.into_iter().collect(),
+        }
+    }
+}
+
+impl<T: TaskLike + Display> Display for TaskContainer<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        for task in &self.tasks {
+            write!(f, "{task}")?;
+        }
+
+        Ok(())
+    }
 }
 
 impl<T: TaskLike> TaskContainer<T> {
@@ -15,9 +42,36 @@ impl<T: TaskLike> TaskContainer<T> {
     }
 
     pub fn summarised_serve_time(&self) -> Time {
-        self.tasks
-            .iter()
+        self.into_iter()
             .map(|item| item.task().rest_of_serving_time)
             .sum()
+    }
+
+    pub fn pop_front(&mut self) -> Option<T> {
+        self.tasks.pop_front()
+    }
+
+    pub fn push_back(&mut self, item: T) {
+        self.tasks.push_back(item);
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.tasks.is_empty()
+    }
+
+    pub fn front_mut(&mut self) -> Option<&mut T> {
+        self.tasks.front_mut()
+    }
+
+    pub fn back_mut(&mut self) -> Option<&mut T> {
+        self.tasks.back_mut()
+    }
+
+    pub fn task_with_id(&self, id: usize) -> Option<&T> {
+        self.tasks.iter().find(|x| x.task().id == id)
+    }
+
+    pub fn count_tasks(&self) -> usize {
+        self.tasks.len()
     }
 }

@@ -25,7 +25,7 @@ impl WorkLoadGenerator {
 
         if self.time_to_add <= 0.0 {
             self.time_to_add = Config::gen_arrival_time();
-            storage.tasks.push_back(self.task_builder.new_task());
+            storage.push_back(self.task_builder.new_task());
         }
     }
 }

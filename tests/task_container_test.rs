@@ -9,9 +9,9 @@ fn sum_serve_time() {
     t1.rest_of_serving_time = 10.0;
     t2.rest_of_serving_time = 20.0;
     t3.rest_of_serving_time = 30.0;
-    storage.tasks.push_back(t1);
-    storage.tasks.push_back(t2);
-    storage.tasks.push_back(t3);
+    storage.push_back(t1);
+    storage.push_back(t2);
+    storage.push_back(t3);
     let expected_time = t1.rest_of_serving_time + t2.rest_of_serving_time + t3.rest_of_serving_time;
 
     let actual_time = storage.summarised_serve_time();

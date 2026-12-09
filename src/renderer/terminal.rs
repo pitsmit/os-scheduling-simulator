@@ -1,11 +1,14 @@
-use std::io::Write;
+use std::{fmt::Display, io::Write};
 use terminal_size::{Width, terminal_size};
 
 pub mod color;
 pub mod task;
 
 use self::task::TerminalTask;
-use crate::{task::Task, tasks_container::TaskContainer};
+use crate::{
+    renderer::terminal::color::color_builder::ColorBuilder, task::Task,
+    tasks_container::TaskContainer,
+};
 
 #[derive(Default)]
 pub struct TerminalRender {
@@ -14,49 +17,59 @@ pub struct TerminalRender {
 
 impl TerminalRender {
     pub fn render(&mut self, storage: &TaskContainer<Task>) {
-        if storage.tasks.is_empty() {
-            Self::print_with_clean("No tasks!");
+        if storage.is_empty() {
+            Self::print_with_clean(&"No tasks!");
             return;
         }
         let sum_serve_time = storage.summarised_serve_time();
         let t_size = Self::get_terminal_width();
-        let mut output_container = TaskContainer::default();
-        let mut stars_count = Vec::with_capacity(storage.tasks.len());
-        for task in storage.tasks.iter() {
-            let prc = task.rest_of_serving_time / sum_serve_time;
-            let cnt = (prc * t_size as f64) as usize;
-            let out_task = self.terminal_task_from(*task);
-            output_container.tasks.push_back(out_task);
-            stars_count.push(cnt);
-        }
-        let last_idx = stars_count.len() - 1;
-        let used: usize = stars_count[..last_idx].iter().sum();
-        stars_count[last_idx] = t_size.saturating_sub(used);
-        let mut output = String::new();
-        for (task, count) in output_container.tasks.iter().zip(stars_count.iter()) {
-            output.push_str(task.color.prefix);
-            output.push_str(&"*".repeat(*count));
-            output.push_str(task.color.postfix);
+
+        let mut output_container: TaskContainer<TerminalTask> = storage
+            .into_iter()
+            .map(|task| {
+                let prc = task.rest_of_serving_time / sum_serve_time;
+                let cnt = (prc * t_size as f64) as usize;
+                self.terminal_task_from(task, cnt)
+            })
+            .collect();
+
+        let used: usize = (&output_container)
+            .into_iter()
+            .take(output_container.count_tasks().saturating_sub(1))
+            .map(|task| task.star_count)
+            .sum();
+
+        if let Some(task) = output_container.back_mut() {
+            task.star_count = t_size.saturating_sub(used);
         }
         self.previos = output_container;
-        Self::print_with_clean(&output);
+
+        Self::print_with_clean(&self.previos);
     }
 
-    fn print_with_clean(data: &str) {
-        print!("\r\x1b[2K{data}");
+    fn flush() {
         std::io::stdout().flush().unwrap();
     }
 
-    pub fn terminal_task_from(&self, task: Task) -> TerminalTask {
-        self.previos
-            .tasks
-            .iter()
-            .find(|x| x.task.id == task.id)
-            .map(|item| TerminalTask {
-                task,
-                color: item.color,
-            })
-            .unwrap_or_else(|| TerminalTask::from(task))
+    fn clean_terminal_string() {
+        print!("\r\x1b[2K");
+    }
+
+    fn print_with_clean<T: Display>(data: &T) {
+        Self::clean_terminal_string();
+        print!("{data}");
+        Self::flush();
+    }
+
+    fn terminal_task_from(&self, task: &Task, star_count: usize) -> TerminalTask {
+        TerminalTask {
+            task: *task,
+            color: match self.previos.task_with_id(task.id) {
+                Some(t) => t.color,
+                None => ColorBuilder::random(),
+            },
+            star_count,
+        }
     }
 
     fn get_terminal_width() -> usize {

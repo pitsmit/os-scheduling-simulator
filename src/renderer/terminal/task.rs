@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 use super::color::{Color, color_builder::ColorBuilder};
 use crate::{task::Task, task::task_like::TaskLike};
 
@@ -5,6 +7,7 @@ use crate::{task::Task, task::task_like::TaskLike};
 pub struct TerminalTask {
     pub task: Task,
     pub color: &'static Color,
+    pub star_count: usize,
 }
 
 impl Default for TerminalTask {
@@ -12,16 +15,20 @@ impl Default for TerminalTask {
         Self {
             task: Task::default(),
             color: ColorBuilder::random(),
+            star_count: 0,
         }
     }
 }
 
-impl From<Task> for TerminalTask {
-    fn from(task: Task) -> Self {
-        Self {
-            task,
-            color: ColorBuilder::random(),
-        }
+impl Display for TerminalTask {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{}{}{}",
+            self.color.prefix,
+            "*".repeat(self.star_count),
+            self.color.postfix
+        )
     }
 }
 
