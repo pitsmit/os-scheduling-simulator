@@ -7,16 +7,11 @@ pub struct TerminalTask {
     pub color: &'static Color,
 }
 
-static DEFAULT_COLOR: Color = Color {
-    prefix: "",
-    postfix: "",
-};
-
 impl Default for TerminalTask {
     fn default() -> Self {
         Self {
             task: Task::default(),
-            color: &DEFAULT_COLOR,
+            color: ColorBuilder::random(),
         }
     }
 }

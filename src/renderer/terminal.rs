@@ -25,11 +25,7 @@ impl TerminalRender {
         for task in storage.tasks.iter() {
             let prc = task.rest_of_serving_time / sum_serve_time;
             let cnt = (prc * t_size as f64) as usize;
-            let out_task = if self.previos.tasks.is_empty() {
-                TerminalTask::from(*task)
-            } else {
-                self.terminal_task_from(*task)
-            };
+            let out_task = self.terminal_task_from(*task);
             output_container.tasks.push_back(out_task);
             stars_count.push(cnt);
         }
@@ -52,15 +48,15 @@ impl TerminalRender {
     }
 
     pub fn terminal_task_from(&self, task: Task) -> TerminalTask {
-        for item in self.previos.tasks.iter() {
-            if item.task.id == task.id {
-                return TerminalTask {
-                    task,
-                    color: item.color,
-                };
-            }
-        }
-        TerminalTask::from(task)
+        self.previos
+            .tasks
+            .iter()
+            .find(|x| x.task.id == task.id)
+            .map(|item| TerminalTask {
+                task,
+                color: item.color,
+            })
+            .unwrap_or_else(|| TerminalTask::from(task))
     }
 
     fn get_terminal_width() -> usize {
