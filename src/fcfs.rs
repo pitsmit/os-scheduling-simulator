@@ -1,8 +1,6 @@
 use std::cmp::Ordering;
 
-use os_scheduling_simulator::{task::Task, tasks_container::TaskContainer, types::Time};
-
-use crate::algho_trait::Work;
+use crate::{algho_trait::Work, task::Task, tasks_container::TaskContainer, types::Time};
 
 pub struct FCFS;
 

@@ -1,16 +1,11 @@
+use os_scheduling_simulator::algho_trait::Work;
+use os_scheduling_simulator::fcfs::FCFS;
 use os_scheduling_simulator::input::Input;
 use os_scheduling_simulator::renderer::terminal::TerminalRender;
 use os_scheduling_simulator::scheduler::SchedulerCore;
 use os_scheduling_simulator::task::Task;
 use os_scheduling_simulator::tasks_container::TaskContainer;
 use os_scheduling_simulator::workload_generator::WorkLoadGenerator;
-
-pub mod fcfs;
-
-use fcfs::FCFS;
-
-use crate::algho_trait::Work;
-pub mod algho_trait;
 
 fn main() {
     let core = SchedulerCore {

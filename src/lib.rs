@@ -1,4 +1,6 @@
+pub mod algho_trait;
 pub mod config;
+pub mod fcfs;
 pub mod input;
 pub mod renderer;
 pub mod scheduler;
