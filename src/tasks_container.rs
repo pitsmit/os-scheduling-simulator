@@ -47,6 +47,12 @@ impl<T: TaskLike> TaskContainer<T> {
             .sum()
     }
 
+    pub fn push_back_option(&mut self, value: Option<T>) {
+        if let Some(value) = value {
+            self.tasks.push_back(value);
+        }
+    }
+
     pub fn pop_front(&mut self) -> Option<T> {
         self.tasks.pop_front()
     }
