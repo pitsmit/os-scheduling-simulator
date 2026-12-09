@@ -1,18 +1,31 @@
 use os_scheduling_simulator::input::Input;
 use os_scheduling_simulator::renderer::terminal::TerminalRender;
 use os_scheduling_simulator::scheduler::SchedulerCore;
-use os_scheduling_simulator::scheduler::fcfs::FCFS;
+use os_scheduling_simulator::task::Task;
+use os_scheduling_simulator::tasks_container::TaskContainer;
 use os_scheduling_simulator::workload_generator::WorkLoadGenerator;
 
+pub mod fcfs;
+
+use fcfs::FCFS;
+
+use crate::algho_trait::Work;
+pub mod algho_trait;
+
 fn main() {
-    let core = SchedulerCore::new(Input::get_dt());
+    let core = SchedulerCore {
+        dt: Input::get_dt(),
+    };
     let mut renderer = TerminalRender::default();
     let mut generator = WorkLoadGenerator::new(core.dt);
-    let mut model = FCFS::new(&core);
+    let mut model: FCFS = FCFS {};
+    let mut tasks: TaskContainer<Task> = TaskContainer::default();
 
     loop {
-        model.step();
-        model.storage.push_back_option(generator.next());
-        renderer.render(&model.storage);
+        model.process(&mut tasks, core.dt);
+        tasks.update_queue_times(core.dt);
+        core.imitate_time();
+        tasks.push_back_option(generator.next());
+        renderer.render(&tasks);
     }
 }
