@@ -16,6 +16,12 @@ class CPU {
 }
 
 class Task {
-    
+    waiting_for_serve: Time
+    rest_of_serving_time: Time
+    id: usize
+}
+
+class TaskQueue {
+    VecTask: Vec_Task
 }
 @enduml
