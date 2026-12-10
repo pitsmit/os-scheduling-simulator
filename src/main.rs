@@ -14,11 +14,11 @@ fn main() {
     };
     let mut renderer = Terminal::default();
     let mut generator = WorkLoadGenerator::new(core.dt);
-    let mut model: FCFS = FCFS {};
+    let model: FCFS = FCFS { dt: core.dt };
     let mut tasks: TaskContainer<Task> = TaskContainer::default();
 
     loop {
-        model.process(&mut tasks, core.dt);
+        model.process(&mut tasks);
         tasks.update_queue_times(core.dt);
         core.imitate_time();
         tasks.push_back_option(generator.next());

@@ -10,12 +10,6 @@ pub struct Task {
     pub id: usize,
 }
 
-impl Task {
-    pub fn serve(&mut self, dt: Time) {
-        self.rest_of_serving_time -= dt;
-    }
-}
-
 impl TaskLike for Task {
     fn task(&self) -> &Task {
         self

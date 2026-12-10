@@ -2,30 +2,26 @@ use std::cmp::Ordering;
 
 use crate::{algho_trait::Work, task::Task, tasks_container::TaskContainer, types::Time};
 
-pub struct FCFS;
+pub struct FCFS {
+    pub dt: Time,
+}
 
 impl Work for FCFS {
-    fn process(&mut self, tasks: &mut TaskContainer<Task>, mut dt: Time) {
-        while dt >= 0.0 {
-            let Some(current) = tasks.front_mut() else {
-                return;
-            };
-            match current.rest_of_serving_time.total_cmp(&dt) {
-                Ordering::Less => {
-                    let save = current.rest_of_serving_time;
-                    current.serve(dt);
-                    tasks.pop_front();
-                    dt -= save;
-                }
-                Ordering::Equal => {
-                    current.serve(dt);
-                    tasks.pop_front();
-                    break;
-                }
+    fn dt(&self) -> Time {
+        self.dt
+    }
+
+    fn process(&self, tasks: &mut TaskContainer<Task>) {
+        let mut dt = self.dt();
+        while let Some(current) = tasks.front_mut()
+            && dt > 0.0
+        {
+            dt -= match current.rest_of_serving_time.total_cmp(&dt) {
                 Ordering::Greater => {
-                    current.serve(dt);
-                    break;
+                    self.serve(current);
+                    dt
                 }
+                _ => tasks.pop_front().unwrap().rest_of_serving_time,
             }
         }
     }
