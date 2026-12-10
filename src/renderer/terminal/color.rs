@@ -1,5 +1,6 @@
 pub mod color_builder;
 
+#[derive(PartialEq)]
 pub struct Color {
     pub prefix: &'static str,
     pub postfix: &'static str,

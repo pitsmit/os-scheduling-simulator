@@ -16,6 +16,15 @@ impl<'a, T> IntoIterator for &'a TaskContainer<T> {
     }
 }
 
+impl<'a, T> IntoIterator for &'a mut TaskContainer<T> {
+    type Item = &'a mut T;
+    type IntoIter = std::collections::vec_deque::IterMut<'a, T>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.tasks.iter_mut()
+    }
+}
+
 impl<T> FromIterator<T> for TaskContainer<T> {
     fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
         Self {
@@ -50,6 +59,14 @@ impl<T: TaskLike> TaskContainer<T> {
         if let Some(value) = value {
             self.tasks.push_back(value);
         }
+    }
+
+    pub fn iter(&self) -> std::collections::vec_deque::Iter<'_, T> {
+        self.tasks.iter()
+    }
+
+    pub fn iter_mut(&mut self) -> std::collections::vec_deque::IterMut<'_, T> {
+        self.tasks.iter_mut()
     }
 
     pub fn pop_front(&mut self) -> Option<T> {

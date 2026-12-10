@@ -20,7 +20,7 @@ fn main() {
         FCFS::process(&mut tasks, core.dt);
         tasks.update_queue_times(core.dt);
         core.imitate_time();
-        tasks.push_back_option(generator.next());
         renderer.render(&tasks);
+        tasks.push_back_option(generator.next());
     }
 }

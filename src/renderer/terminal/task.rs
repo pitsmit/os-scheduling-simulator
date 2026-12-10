@@ -20,13 +20,24 @@ impl Default for TerminalTask {
     }
 }
 
+impl TerminalTask {
+    pub fn change_color(&mut self) {
+        self.color = loop {
+            let new_c = ColorBuilder::random();
+            if new_c != self.color {
+                break new_c;
+            }
+        }
+    }
+}
+
 impl Display for TerminalTask {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
             "{}{}{}",
             self.color.prefix,
-            "*".repeat(self.star_count),
+            "█".repeat(self.star_count),
             self.color.postfix
         )
     }

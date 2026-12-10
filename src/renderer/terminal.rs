@@ -39,6 +39,18 @@ impl Render for Terminal {
         if let Some(task) = output_container.back_mut() {
             task.star_count = t_size.saturating_sub(used);
         }
+
+        let mut iter = output_container.iter_mut();
+
+        if let Some(mut previous) = iter.next() {
+            for current in iter {
+                if previous.color == current.color {
+                    current.change_color();
+                }
+                previous = current;
+            }
+        }
+
         self.previos = output_container;
         Self::print_with_clean(&self.previos);
     }
@@ -60,13 +72,11 @@ impl Terminal {
     }
 
     fn terminal_task_from(&self, task: &Task, star_count: usize) -> TerminalTask {
+        let previous = self.previos.task_with_id(task.id);
         TerminalTask {
             task: *task,
-            color: match self.previos.task_with_id(task.id) {
-                Some(t) => t.color,
-                None => ColorBuilder::random(),
-            },
-            star_count,
+            color: previous.map_or_else(ColorBuilder::random, |t| t.color),
+            star_count: previous.map_or(star_count, |t| star_count.min(t.star_count)),
         }
     }
 

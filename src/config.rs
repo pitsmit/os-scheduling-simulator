@@ -4,6 +4,6 @@ pub struct Config;
 
 impl Config {
     pub fn get_dt() -> Time {
-        0.2
+        0.001
     }
 }
