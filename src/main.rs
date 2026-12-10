@@ -1,7 +1,8 @@
 use os_scheduling_simulator::algho_trait::Work;
 use os_scheduling_simulator::fcfs::FCFS;
 use os_scheduling_simulator::input::Input;
-use os_scheduling_simulator::renderer::terminal::TerminalRender;
+use os_scheduling_simulator::renderer::render_trait::Render;
+use os_scheduling_simulator::renderer::terminal::Terminal;
 use os_scheduling_simulator::scheduler::SchedulerCore;
 use os_scheduling_simulator::task::Task;
 use os_scheduling_simulator::tasks_container::TaskContainer;
@@ -11,7 +12,7 @@ fn main() {
     let core = SchedulerCore {
         dt: Input::get_dt(),
     };
-    let mut renderer = TerminalRender::default();
+    let mut renderer = Terminal::default();
     let mut generator = WorkLoadGenerator::new(core.dt);
     let mut model: FCFS = FCFS {};
     let mut tasks: TaskContainer<Task> = TaskContainer::default();

@@ -6,23 +6,20 @@ pub mod task;
 
 use self::task::TerminalTask;
 use crate::{
-    renderer::terminal::color::color_builder::ColorBuilder, task::Task,
+    renderer::{render_trait::Render, terminal::color::color_builder::ColorBuilder},
+    task::Task,
     tasks_container::TaskContainer,
 };
 
 #[derive(Default)]
-pub struct TerminalRender {
+pub struct Terminal {
     previos: TaskContainer<TerminalTask>,
 }
 
-impl TerminalRender {
-    pub fn render(&mut self, storage: &TaskContainer<Task>) {
-        if storage.is_empty() {
-            Self::print_with_clean(&"No tasks!");
-            return;
-        }
+impl Render for Terminal {
+    fn render(&mut self, storage: &TaskContainer<Task>) {
         let sum_serve_time = storage.summarised_serve_time();
-        let t_size = Self::get_terminal_width();
+        let t_size = Self::get_width();
 
         let mut output_container: TaskContainer<TerminalTask> = storage
             .into_iter()
@@ -43,10 +40,11 @@ impl TerminalRender {
             task.star_count = t_size.saturating_sub(used);
         }
         self.previos = output_container;
-
         Self::print_with_clean(&self.previos);
     }
+}
 
+impl Terminal {
     fn flush() {
         std::io::stdout().flush().unwrap();
     }
@@ -72,7 +70,7 @@ impl TerminalRender {
         }
     }
 
-    fn get_terminal_width() -> usize {
+    fn get_width() -> usize {
         terminal_size()
             .map(|(Width(w), _)| w as usize)
             .unwrap_or(80)

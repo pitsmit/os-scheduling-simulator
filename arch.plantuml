@@ -1,0 +1,12 @@
+@startuml os-scheduling-simulator
+
+class ModelingParams {
+    dt: Time
+    percent_of_short_task: float
+}
+
+class CPU {
+    count_cpus: usize
+
+}
+@enduml
