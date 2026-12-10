@@ -1,11 +1,12 @@
-use crate::{task::Task, types::Time};
 use rand::rng;
 use rand_distr::{Distribution, Exp, LogNormal};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use crate::{task::Task, types::Time};
 
 pub struct WorkLoadGenerator {
     time_to_add: Time,
     dt: Time,
-    next_id: usize,
 }
 
 impl WorkLoadGenerator {
@@ -13,7 +14,6 @@ impl WorkLoadGenerator {
         Self {
             time_to_add: Self::gen_arrival_time(),
             dt,
-            next_id: 0,
         }
     }
 
@@ -35,16 +35,16 @@ impl Iterator for WorkLoadGenerator {
     type Item = Task;
 
     fn next(&mut self) -> Option<Self::Item> {
-        self.time_to_add -= self.dt;
+        static NEXT_ID: AtomicUsize = AtomicUsize::new(1);
 
+        self.time_to_add -= self.dt;
         if self.time_to_add <= 0.0 {
             self.time_to_add = Self::gen_arrival_time();
 
-            self.next_id += 1;
             return Some(Task {
                 queue_time: 0.0,
                 rest_of_serving_time: Self::gen_request_time(),
-                id: self.next_id,
+                id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
             });
         }
         None

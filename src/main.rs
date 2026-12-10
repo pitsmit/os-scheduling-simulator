@@ -3,23 +3,20 @@ use os_scheduling_simulator::fcfs::FCFS;
 use os_scheduling_simulator::input::Input;
 use os_scheduling_simulator::renderer::render_trait::Render;
 use os_scheduling_simulator::renderer::terminal::Terminal;
-use os_scheduling_simulator::scheduler::SchedulerCore;
 use os_scheduling_simulator::task::Task;
 use os_scheduling_simulator::tasks_container::TaskContainer;
 use os_scheduling_simulator::workload_generator::WorkLoadGenerator;
 
 fn main() {
-    let core = SchedulerCore {
-        dt: Input::get_dt(),
-    };
+    let dt = Input::get_dt();
     let mut renderer = Terminal::default();
-    let mut generator = WorkLoadGenerator::new(core.dt);
+    let mut generator = WorkLoadGenerator::new(dt);
     let mut tasks: TaskContainer<Task> = TaskContainer::default();
 
     loop {
-        FCFS::process(&mut tasks, core.dt);
-        tasks.update_queue_times(core.dt);
-        core.imitate_time();
+        FCFS::process(&mut tasks, dt);
+        tasks.update_queue_times(dt);
+        FCFS::imitate_time(dt);
         renderer.render(&tasks);
         tasks.push_back_option(generator.next());
     }

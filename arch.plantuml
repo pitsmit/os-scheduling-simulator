@@ -1,27 +1,66 @@
 @startuml os-scheduling-simulator
 
-class FCFS;
+class FCFS_Algorithm
+
+class Main
 
 class ModelingParams {
     dt: Time
     percent_of_short_task: float
+    cpu: CPU_Configuration
 }
 
 class TaskGenerator {
     params: ModelingParams
+    mut_time_to_add: float
 }
 
-class CPU {
+class CPU_Configuration {
     count_cpus: usize
 }
 
 class Task {
-    waiting_for_serve: Time
-    rest_of_serving_time: Time
+    mut_waiting_for_serve: Time
+    mut_rest_of_serving_time: Time
     id: usize
 }
 
-class TaskQueue {
-    VecTask: Vec_Task
+class TerminalTask {
+    mut_task: Task
+    mut_color: Color
+    mut_width: usize
 }
+
+class Color {
+    prefix: String
+    postfix: String
+}
+
+class TaskQueue {
+    mut_VecTask: Vec_Task
+}
+
+class Terminal {
+    mut_previous: TaskQueue
+}
+
+' Отображение
+TerminalTask *-- Task
+TerminalTask *-- Color
+
+TaskGenerator *-- ModelingParams
+ModelingParams *-- CPU_Configuration
+
+TaskQueue *-- "0..*" Task : contains
+TaskQueue *-- "0..*" TerminalTask : contains
+Terminal *-- TaskQueue : contains
+
+FCFS_Algorithm --> TaskQueue : uses
+FCFS_Algorithm --> ModelingParams : uses
+
+Main --> Terminal : uses
+Main --> FCFS_Algorithm : uses
+Main --> TaskQueue : uses
+Main --> TaskGenerator : uses
+
 @enduml

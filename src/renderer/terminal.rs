@@ -33,11 +33,11 @@ impl Render for Terminal {
         let used: usize = (&output_container)
             .into_iter()
             .take(output_container.count_tasks().saturating_sub(1))
-            .map(|task| task.star_count)
+            .map(|task| task.width)
             .sum();
 
         if let Some(task) = output_container.back_mut() {
-            task.star_count = t_size.saturating_sub(used);
+            task.width = t_size.saturating_sub(used);
         }
 
         let mut iter = output_container.iter_mut();
@@ -76,7 +76,7 @@ impl Terminal {
         TerminalTask {
             task: *task,
             color: previous.map_or_else(ColorBuilder::random, |t| t.color),
-            star_count: previous.map_or(star_count, |t| star_count.min(t.star_count)),
+            width: previous.map_or(star_count, |t| star_count.min(t.width)),
         }
     }
 

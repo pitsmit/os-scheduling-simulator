@@ -3,7 +3,6 @@ pub mod config;
 pub mod fcfs;
 pub mod input;
 pub mod renderer;
-pub mod scheduler;
 pub mod task;
 pub mod tasks_container;
 pub mod types;

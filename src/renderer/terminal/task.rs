@@ -7,7 +7,7 @@ use crate::{task::Task, task::task_like::TaskLike};
 pub struct TerminalTask {
     pub task: Task,
     pub color: &'static Color,
-    pub star_count: usize,
+    pub width: usize,
 }
 
 impl Default for TerminalTask {
@@ -15,7 +15,7 @@ impl Default for TerminalTask {
         Self {
             task: Task::default(),
             color: ColorBuilder::random(),
-            star_count: 0,
+            width: 0,
         }
     }
 }
@@ -37,7 +37,7 @@ impl Display for TerminalTask {
             f,
             "{}{}{}",
             self.color.prefix,
-            "█".repeat(self.star_count),
+            "█".repeat(self.width),
             self.color.postfix
         )
     }
