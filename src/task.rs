@@ -5,8 +5,8 @@ use crate::types::Time;
 
 #[derive(Copy, Clone, Default)]
 pub struct Task {
-    pub queue_time: Time,
-    pub rest_of_serving_time: Time,
+    pub waiting_for_serve: Time,
+    pub rest_of_serve: Time,
     pub id: usize,
 }
 

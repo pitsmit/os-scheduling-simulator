@@ -1,6 +1,8 @@
 @startuml os-scheduling-simulator
 
-class FCFS_Algorithm
+class FCFS_Algorithm {
+    params: ModelingParams
+}
 
 class Main
 
@@ -42,6 +44,7 @@ class TaskQueue {
 
 class Terminal {
     mut_previous: TaskQueue
+    cpu: CPU_Configuration
 }
 
 ' Отображение
@@ -50,13 +53,14 @@ TerminalTask *-- Color
 
 TaskGenerator *-- ModelingParams
 ModelingParams *-- CPU_Configuration
+FCFS_Algorithm *-- ModelingParams
 
 TaskQueue *-- "0..*" Task : contains
 TaskQueue *-- "0..*" TerminalTask : contains
-Terminal *-- TaskQueue : contains
+Terminal *-- TaskQueue
+Terminal *-- CPU_Configuration
 
 FCFS_Algorithm --> TaskQueue : uses
-FCFS_Algorithm --> ModelingParams : uses
 
 Main --> Terminal : uses
 Main --> FCFS_Algorithm : uses

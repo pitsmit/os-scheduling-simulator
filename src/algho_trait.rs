@@ -3,8 +3,9 @@ use std::thread;
 use std::time::Duration;
 
 pub trait Work {
-    fn process(tasks: &mut TaskContainer<Task>, dt: Time);
-    fn imitate_time(dt: Time) {
-        thread::sleep(Duration::from_secs_f64(dt));
+    fn process(&mut self, tasks: &mut TaskContainer<Task>);
+    fn dt(&self) -> Time;
+    fn imitate_time(&self) {
+        thread::sleep(Duration::from_secs_f64(self.dt()));
     }
 }

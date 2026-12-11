@@ -45,14 +45,12 @@ impl<T: TaskLike + Display> Display for TaskContainer<T> {
 impl<T: TaskLike> TaskContainer<T> {
     pub fn update_queue_times(&mut self, dt: Time) {
         for item in self.tasks.iter_mut().skip(1) {
-            item.task_mut().queue_time += dt;
+            item.task_mut().waiting_for_serve += dt;
         }
     }
 
     pub fn summarised_serve_time(&self) -> Time {
-        self.into_iter()
-            .map(|item| item.task().rest_of_serving_time)
-            .sum()
+        self.into_iter().map(|item| item.task().rest_of_serve).sum()
     }
 
     pub fn push_back_option(&mut self, value: Option<T>) {

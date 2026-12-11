@@ -6,17 +6,18 @@ pub mod task;
 
 use self::task::TerminalTask;
 use crate::{
+    cpu_config::CPUConfig,
     renderer::{render_trait::Render, terminal::color::color_builder::ColorBuilder},
     task::Task,
     tasks_container::TaskContainer,
 };
 
-#[derive(Default)]
-pub struct Terminal {
+pub struct Terminal<'a> {
     previos: TaskContainer<TerminalTask>,
+    pub cpu: &'a CPUConfig,
 }
 
-impl Render for Terminal {
+impl<'a> Render for Terminal<'a> {
     fn render(&mut self, storage: &TaskContainer<Task>) {
         let sum_serve_time = storage.summarised_serve_time();
         let t_size = Self::get_width();
@@ -24,7 +25,7 @@ impl Render for Terminal {
         let mut output_container: TaskContainer<TerminalTask> = storage
             .into_iter()
             .map(|task| {
-                let prc = task.rest_of_serving_time / sum_serve_time;
+                let prc = task.rest_of_serve / sum_serve_time;
                 let cnt = (prc * t_size as f64) as usize;
                 self.terminal_task_from(task, cnt)
             })
@@ -56,7 +57,14 @@ impl Render for Terminal {
     }
 }
 
-impl Terminal {
+impl<'a> Terminal<'a> {
+    pub fn new(cpu: &'a CPUConfig) -> Self {
+        Self {
+            previos: TaskContainer::default(),
+            cpu,
+        }
+    }
+
     fn flush() {
         std::io::stdout().flush().unwrap();
     }
