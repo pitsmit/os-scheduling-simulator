@@ -11,8 +11,9 @@ use os_scheduling_simulator::tasks_container::TaskContainer;
 fn main() {
     let cpu_config = CPUConfig { n_cpus: 8 };
     let params = ModelingParams {
-        dt: 0.05,
-        percent_of_short_task: 10.0,
+        dt: 0.5,
+        percent_of_short_task: 70.0,
+        arrival_rate: 0.5,
         cpu: &cpu_config,
     };
     let mut renderer = Terminal::new(&cpu_config);

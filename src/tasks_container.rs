@@ -36,7 +36,7 @@ impl<T> FromIterator<T> for TaskContainer<T> {
 impl<T: TaskLike + Display> Display for TaskContainer<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         if self.is_empty() {
-            return write!(f, "No tasks!");
+            return write!(f, "No tasks!\n");
         }
         self.into_iter().try_for_each(|task| write!(f, "{task}"))
     }

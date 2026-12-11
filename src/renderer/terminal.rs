@@ -27,7 +27,7 @@ impl<'a> Render for Terminal<'a> {
             .map(|task| {
                 let prc = task.rest_of_serve / sum_serve_time;
                 let cnt = (prc * t_size as f64) as usize;
-                self.terminal_task_from(task, cnt)
+                self.terminal_task_from(task, if cnt > 0 { cnt } else { 1 })
             })
             .collect();
 
@@ -39,6 +39,7 @@ impl<'a> Render for Terminal<'a> {
 
         if let Some(task) = output_container.back_mut() {
             task.width = t_size.saturating_sub(used);
+            //println!("{} {} {}", sum_serve_time, used, task.width);
         }
 
         let mut iter = output_container.iter_mut();
@@ -74,7 +75,7 @@ impl<'a> Terminal<'a> {
     }
 
     fn print_with_clean<T: Display>(data: &T) {
-        Self::clean_terminal_string();
+        //Self::clean_terminal_string();
         print!("{data}");
         Self::flush();
     }

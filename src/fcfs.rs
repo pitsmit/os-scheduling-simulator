@@ -26,14 +26,17 @@ impl<'a> Work for FCFS<'a> {
 
     fn process(&mut self, tasks: &mut TaskContainer<Task>) {
         let mut dt = self.params.dt + self.rest_dt_of_previous_step;
-        while let Some(current) = tasks.front_mut()
-            && dt > 0.0
-        {
-            if current.rest_of_serve > dt {
-                current.rest_of_serve -= dt;
+        while dt > 0.0 {
+            if let Some(current) = tasks.front_mut() {
+                if current.rest_of_serve > dt {
+                    current.rest_of_serve -= dt;
+                    dt = 0.0;
+                    break;
+                }
+                dt -= tasks.pop_front().unwrap().rest_of_serve;
+            } else {
                 break;
             }
-            dt -= tasks.pop_front().unwrap().rest_of_serve;
         }
         self.rest_dt_of_previous_step = abs(dt);
     }
