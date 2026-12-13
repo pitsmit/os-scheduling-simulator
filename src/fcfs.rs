@@ -1,12 +1,9 @@
-use rand_distr::num_traits::abs;
-
 use crate::{
     algho_trait::Work, modeling_params::ModelingParams, task::Task, tasks_container::TaskContainer,
-    types::Time,
 };
 
 pub struct FCFS<'a> {
-    params: &'a ModelingParams<'a>,
+    params: &'a ModelingParams,
 }
 
 impl<'a> FCFS<'a> {
@@ -16,10 +13,6 @@ impl<'a> FCFS<'a> {
 }
 
 impl<'a> Work for FCFS<'a> {
-    fn dt(&self) -> Time {
-        self.params.dt
-    }
-
     fn process(&mut self, tasks: &mut TaskContainer<Task>) {
         let mut dt = self.params.dt;
         while dt > 0.0 {

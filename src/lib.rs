@@ -1,5 +1,6 @@
 pub mod algho_trait;
-pub mod cpu_config;
+pub mod cpu;
+pub mod cpu_kernel;
 pub mod fcfs;
 pub mod modeling_params;
 pub mod renderer;

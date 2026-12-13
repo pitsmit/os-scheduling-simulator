@@ -6,7 +6,7 @@ use crate::{modeling_params::ModelingParams, task::Task, types::Time};
 
 pub struct TaskGenerator<'a> {
     time_to_add: Time,
-    params: &'a ModelingParams<'a>,
+    params: &'a ModelingParams,
 }
 
 impl<'a> TaskGenerator<'a> {
