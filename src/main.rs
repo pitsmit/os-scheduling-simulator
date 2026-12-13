@@ -12,7 +12,7 @@ fn main() {
     let cpu_config = CPUConfig { n_cpus: 8 };
     let params = ModelingParams {
         dt: 0.5,
-        percent_of_short_task: 70.0,
+        percent_of_short_task: 80.0,
         arrival_rate: 0.5,
         cpu: &cpu_config,
     };

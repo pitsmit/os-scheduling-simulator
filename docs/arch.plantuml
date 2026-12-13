@@ -9,7 +9,6 @@ class Main
 class ModelingParams {
     dt: Time
     percent_of_short_task: float
-    cpu: CPU_Configuration
 }
 
 class TaskGenerator {
@@ -19,6 +18,12 @@ class TaskGenerator {
 
 class CPU_Configuration {
     count_cpus: usize
+    cpus: Vec_CPU_kernel
+}
+
+class CPU_kernel {
+    mut_busy: bool
+    mut_time_to_free_state: Time
 }
 
 class Task {
@@ -52,15 +57,16 @@ TerminalTask *-- Task
 TerminalTask *-- Color
 
 TaskGenerator *-- ModelingParams
-ModelingParams *-- CPU_Configuration
 FCFS_Algorithm *-- ModelingParams
 
 TaskQueue *-- "0..*" Task : contains
 TaskQueue *-- "0..*" TerminalTask : contains
 Terminal *-- TaskQueue
 Terminal *-- CPU_Configuration
+CPU_Configuration *-- "0..*" CPU_kernel: contains
 
 FCFS_Algorithm --> TaskQueue : uses
+FCFS_Algorithm --> CPU_Configuration : uses
 
 Main --> Terminal : uses
 Main --> FCFS_Algorithm : uses
