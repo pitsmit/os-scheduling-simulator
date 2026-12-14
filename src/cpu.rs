@@ -1,7 +1,9 @@
 use std::thread;
 use std::time::Duration;
 
-use crate::{algho_trait::Work, cpu_kernel::CpuKernel, task::Task, tasks_container::TaskContainer};
+use crate::{
+    cpu_kernel::CpuKernel, scheduler::algho_trait::Work, task::Task, tasks_container::TaskContainer,
+};
 
 pub struct Cpu<'a> {
     pub n_cpus: usize,

@@ -1,9 +1,8 @@
-pub mod algho_trait;
 pub mod cpu;
 pub mod cpu_kernel;
-pub mod fcfs;
 pub mod modeling_params;
 pub mod renderer;
+pub mod scheduler;
 pub mod task;
 pub mod task_generator;
 pub mod tasks_container;

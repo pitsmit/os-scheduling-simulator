@@ -1,5 +1,6 @@
 use crate::{
-    algho_trait::Work, modeling_params::ModelingParams, task::Task, tasks_container::TaskContainer,
+    modeling_params::ModelingParams, scheduler::algho_trait::Work, task::Task,
+    tasks_container::TaskContainer,
 };
 
 pub struct FCFS<'a> {
