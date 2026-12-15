@@ -4,7 +4,7 @@ use crate::{
 };
 
 pub struct FCFS<'a> {
-    params: &'a ModelingParams,
+    pub params: &'a ModelingParams,
 }
 
 impl<'a> FCFS<'a> {

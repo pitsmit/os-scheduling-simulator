@@ -44,7 +44,7 @@ impl<T: TaskLike + Display> Display for TaskContainer<T> {
 
 impl<T: TaskLike> TaskContainer<T> {
     pub fn update_queue_times(&mut self, dt: Time) {
-        for item in self.tasks.iter_mut().skip(1) {
+        for item in self.tasks.iter_mut() {
             item.task_mut().waiting_for_serve += dt;
         }
     }

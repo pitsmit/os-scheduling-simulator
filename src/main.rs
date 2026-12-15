@@ -11,16 +11,16 @@ fn main() {
     let params = ModelingParams {
         dt: 0.5,
         percent_of_short_task: 80.0,
-        arrival_rate: 0.5,
+        arrival_rate: 500.0,
     };
     let algo = Box::new(FCFS::new(&params));
-    let mut cpu = Cpu::new(8, algo);
+    let mut cpu = Cpu::new(4, algo);
     let mut renderer = Terminal::new();
     let mut generator = TaskGenerator::new(&params);
     let mut tasks: TaskContainer<Task> = TaskContainer::default();
 
     loop {
-        cpu.process(&mut tasks);
+        cpu.process(&mut tasks, params.dt);
         tasks.update_queue_times(params.dt);
         cpu.imitate_time();
         renderer.render(&tasks);

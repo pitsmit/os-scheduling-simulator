@@ -2,7 +2,7 @@ use crate::task::Task;
 
 #[derive(Default)]
 pub struct CpuKernel {
-    task: Option<Task>,
+    pub task: Option<Task>,
 }
 
 impl CpuKernel {
@@ -10,7 +10,7 @@ impl CpuKernel {
         self.task.is_some()
     }
 
-    pub fn assign_task(&mut self, task: Task) {
+    pub fn assign(&mut self, task: Task) {
         self.task = Some(task);
     }
 
